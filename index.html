@@ -8,11 +8,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  html, body {
-    width: 100%; height: 100%;
-    /* スクロールを完全に封じる */
-    overflow: hidden;
-  }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
 
   body {
     background: #dde8f5;
@@ -22,7 +18,7 @@
   }
 
   /* ============================================================
-     PC レイアウト：横並び、固定サイズ
+     PC レイアウト
   ============================================================ */
   #wrapper {
     display: flex;
@@ -51,58 +47,60 @@
   #touchControls { display: none; }
 
   /* ============================================================
-     スマホ レイアウト：縦並び、全体を 100dvh に収める
+     スマホ レイアウト
   ============================================================ */
   @media (max-width: 600px) {
-
     body {
       display: flex;
       flex-direction: column;
-      height: 100dvh;        /* ブラウザUIを除いた実際の高さ */
-      height: 100vh;         /* フォールバック */
+      height: 100dvh;
+      height: 100vh;
       overflow: hidden;
     }
 
-    /* wrapper はスコア行＋キャンバスのみ、flex で高さを分配 */
     #wrapper {
-      flex: 1;               /* 残り高さをすべて使う */
+      flex: 1;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       padding: 6px 6px 0;
-      min-height: 0;         /* flex 内での縮小を許可 */
+      min-height: 0;
       height: auto;
     }
 
-    /* スコアパネルを横一列・高さ固定 */
     #side {
       flex-direction: row;
       flex-wrap: nowrap;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       min-width: unset;
       width: 100%;
-      flex-shrink: 0;        /* スコアは縮まない */
+      flex-shrink: 0;
     }
 
-    #nextPanel  { display: none; }
+    /* スマホでも Next を表示する */
+    #nextPanel {
+      flex: 0 0 auto;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #nextPanel h3 { margin-bottom: 2px; }
+
     #pcControls { display: none; }
 
     .panel {
-      padding: 5px 10px;
+      padding: 5px 8px;
       text-align: center;
       flex: 1;
       min-width: 0;
     }
-    .panel h3    { font-size: 9px; margin-bottom: 2px; letter-spacing: 1px; }
+    .panel h3     { font-size: 9px; margin-bottom: 2px; letter-spacing: 1px; }
     .panel .value { font-size: 18px; }
 
-    /* キャンバスは残り高さに合わせて JS で調整するため固定サイズ不要 */
-    #gameCanvas {
-      flex-shrink: 1;
-    }
+    #gameCanvas { flex-shrink: 1; }
 
-    /* タッチボタンエリア：高さ固定で下に固定 */
     #touchControls {
       display: flex;
       flex-direction: column;
@@ -110,55 +108,35 @@
       gap: 5px;
       width: 100%;
       padding: 5px 12px 8px;
-      flex-shrink: 0;        /* ボタンは縮まない */
+      flex-shrink: 0;
       background: #dde8f5;
     }
 
-    .tRow {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
+    .tRow { display: flex; gap: 8px; justify-content: center; }
 
     .tBtn {
-      width: 64px;
-      height: 50px;
-      background: #3366cc;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 64px; height: 50px;
+      background: #3366cc; color: #fff;
+      border: none; border-radius: 12px; font-size: 20px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 3px 8px rgba(51,102,204,0.4);
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
       transition: background 0.1s, transform 0.1s;
     }
     .tBtn:active { background: #1a4ab0; transform: scale(0.92); }
 
     #btnDrop {
-      width: 130px;
-      background: #cc2244;
-      box-shadow: 0 3px 8px rgba(204,34,68,0.4);
-      font-size: 14px;
+      width: 130px; background: #cc2244;
+      box-shadow: 0 3px 8px rgba(204,34,68,0.4); font-size: 14px;
     }
     #btnDrop:active { background: #991a33; }
 
-    #btnPause {
-      width: 90px;
-      background: #555;
-      font-size: 13px;
-      height: 38px;
-    }
+    #btnPause { width: 90px; background: #555; font-size: 13px; height: 38px; }
     #btnPause:active { background: #333; }
   }
 
   /* ============================================================
-     共通パネルスタイル
+     共通パネル
   ============================================================ */
   .panel {
     background: #fff;
@@ -168,17 +146,10 @@
     box-shadow: 0 2px 8px rgba(51,102,204,0.15);
   }
   .panel h3 {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #3366cc;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+    font-size: 11px; letter-spacing: 2px;
+    color: #3366cc; margin-bottom: 10px; text-transform: uppercase;
   }
-  .panel .value {
-    font-size: 28px;
-    font-weight: bold;
-    color: #1a1a1a;
-  }
+  .panel .value { font-size: 28px; font-weight: bold; color: #1a1a1a; }
   #nextCanvas { display: block; margin: 0 auto; }
   #pcControls { font-size: 11px; line-height: 2; color: #555; }
   #pcControls span { color: #3366cc; font-weight: bold; }
@@ -187,30 +158,52 @@
      オーバーレイ
   ============================================================ */
   #overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(200,220,245,0.92);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    z-index: 100;
+    position: fixed; inset: 0;
+    background: rgba(200,220,245,0.96);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    gap: 14px; z-index: 100;
+    overflow-y: auto; padding: 20px 16px;
   }
-  #overlay h2       { font-size: 36px; color: #1a8a44; text-shadow: 0 2px 8px rgba(26,138,68,0.3); }
+  #overlay h2          { font-size: 30px; color: #1a8a44; text-shadow: 0 2px 8px rgba(26,138,68,0.3); }
   #overlay h2.gameover { color: #cc2244; text-shadow: 0 2px 8px rgba(204,34,68,0.3); }
-  #overlay p        { color: #444; font-size: 16px; }
+  #overlay p           { color: #444; font-size: 15px; }
   #overlay button {
-    padding: 14px 48px;
-    font-size: 18px;
-    background: #3366cc;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    touch-action: manipulation;
+    padding: 13px 44px; font-size: 17px;
+    background: #3366cc; color: #fff;
+    border: none; border-radius: 10px;
+    cursor: pointer; touch-action: manipulation;
   }
   #overlay button:active { background: #2255bb; }
+
+  /* 名前入力 */
+  .nameRow { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #333; }
+  .nameRow input {
+    padding: 8px 12px; font-size: 16px;
+    border: 2px solid #3366cc; border-radius: 8px;
+    width: 160px; outline: none;
+  }
+  .nameRow input:focus { border-color: #1a8a44; }
+
+  /* ランキングテーブル */
+  .rankWrap { width: 100%; max-width: 340px; }
+  .rankWrap h3 {
+    font-size: 13px; letter-spacing: 2px; color: #3366cc;
+    margin-bottom: 8px; text-align: center; text-transform: uppercase;
+  }
+  .rankTable { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .rankTable th {
+    background: #3366cc; color: #fff;
+    padding: 5px 8px; text-align: center; font-size: 12px;
+  }
+  .rankTable td {
+    padding: 5px 8px; text-align: center;
+    border-bottom: 1px solid #dde; color: #333;
+  }
+  .rankTable tr:nth-child(even) td { background: #f5f8ff; }
+  .rankTable tr.newEntry td { background: #fffbe0 !important; font-weight: bold; color: #cc6600; }
+  .noRank { color: #888; font-size: 13px; text-align: center; padding: 8px; }
+  .rankNote { font-size: 13px; color: #888; }
 </style>
 </head>
 <body>
@@ -248,21 +241,16 @@
   </div>
 </div>
 
-<div id="overlay">
-  <h2>まあくんゲーム</h2>
-  <p>ブロックを積んで1列揃えると消えます</p>
-  <button id="startBtn">ゲームスタート</button>
-</div>
+<div id="overlay"></div>
 
 <script>
-const canvas    = document.getElementById('gameCanvas');
-const ctx       = canvas.getContext('2d');
+const canvas     = document.getElementById('gameCanvas');
+const ctx        = canvas.getContext('2d');
 const nextCanvas = document.getElementById('nextCanvas');
-const nctx      = nextCanvas.getContext('2d');
-const overlay   = document.getElementById('overlay');
-const startBtn  = document.getElementById('startBtn');
-const touchCtrl = document.getElementById('touchControls');
-const sideEl    = document.getElementById('side');
+const nctx       = nextCanvas.getContext('2d');
+const overlay    = document.getElementById('overlay');
+const touchCtrl  = document.getElementById('touchControls');
+const sideEl     = document.getElementById('side');
 
 const COLS = 10, ROWS = 20;
 let BLOCK = 30;
@@ -278,44 +266,103 @@ const PIECES = [
 ];
 
 let board, piece, nextPiece, score, level, lines, dropInterval, lastTime, paused, gameOver;
+let playerName = '';
 
 /* ===================================================
-   キャンバスサイズを画面に合わせて計算
-   スマホ: スコア行の高さ + ボタン行の高さ を除いた残りに収める
+   ランキング（localStorage）
+=================================================== */
+const RANK_KEY = 'maakun_ranking';
+
+function getRanking() {
+  try { return JSON.parse(localStorage.getItem(RANK_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveToRanking(name, sc, lv, ln) {
+  const list = getRanking();
+  const id = Date.now();
+  list.push({ id, name: name || '名無し', score: sc, level: lv, lines: ln });
+  list.sort((a, b) => b.score - a.score);
+  if (list.length > 10) list.length = 10;
+  localStorage.setItem(RANK_KEY, JSON.stringify(list));
+  return list.findIndex(r => r.id === id);
+}
+
+function buildRankingHTML(newIdx = -1) {
+  const list = getRanking();
+  if (!list.length) return '<p class="noRank">まだ記録がありません</p>';
+  let html = '<table class="rankTable"><tr><th>順位</th><th>名前</th><th>スコア</th><th>Lv</th></tr>';
+  list.forEach((r, i) => {
+    const cls = i === newIdx ? ' class="newEntry"' : '';
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i+1}`;
+    html += `<tr${cls}><td>${medal}</td><td>${r.name}</td><td>${r.score.toLocaleString()}</td><td>${r.level}</td></tr>`;
+  });
+  return html + '</table>';
+}
+
+/* ===================================================
+   スタート画面
+=================================================== */
+function showStartScreen() {
+  overlay.innerHTML = `
+    <h2>まあくんゲーム</h2>
+    <p>ブロックを積んで1列揃えると消えます</p>
+    <div class="nameRow">
+      <label>名前：<input type="text" id="nameInput" maxlength="10" placeholder="名前を入力" value="${playerName}"></label>
+    </div>
+    <button id="startBtn">ゲームスタート</button>
+    <div class="rankWrap">
+      <h3>🏆 ランキング</h3>
+      ${buildRankingHTML()}
+    </div>
+  `;
+  overlay.style.display = 'flex';
+  document.getElementById('startBtn').addEventListener('click', () => {
+    const input = document.getElementById('nameInput').value.trim();
+    playerName = input || '名無し';
+    startGame();
+  });
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('startBtn').click();
+  });
+}
+
+/* ===================================================
+   キャンバスサイズ調整
 =================================================== */
 function resizeCanvas() {
   if (window.innerWidth > 600) {
-    // PC: 固定サイズ
     BLOCK = 30;
     canvas.width  = BLOCK * COLS;
     canvas.height = BLOCK * ROWS;
+    nextCanvas.width  = 120;
+    nextCanvas.height = 120;
     return;
   }
 
-  // スマホ: 利用可能な高さを計算
   const screenH = window.innerHeight;
   const screenW = window.innerWidth;
-
-  // スコアパネル行の実測高さ
-  const sideH = sideEl.getBoundingClientRect().height;
-  // タッチボタンエリアの実測高さ
-  const btnH  = touchCtrl.getBoundingClientRect().height;
-  // 上下パディング・ギャップ分
-  const margin = 6 + 4 + 6; // wrapper padding-top + gap + bottom padding
+  const sideH   = sideEl.getBoundingClientRect().height;
+  const btnH    = touchCtrl.getBoundingClientRect().height;
+  const margin  = 6 + 4 + 6;
 
   const availH = screenH - sideH - btnH - margin;
-  const availW = screenW - 12; // 左右パディング
+  const availW = screenW - 12;
 
-  // ROWS/COLS のアスペクト比を維持しながら最大サイズを決定
   const blockByH = Math.floor(availH / ROWS);
   const blockByW = Math.floor(availW / COLS);
   BLOCK = Math.min(blockByH, blockByW);
 
   canvas.width  = BLOCK * COLS;
   canvas.height = BLOCK * ROWS;
+
+  nextCanvas.width  = 56;
+  nextCanvas.height = 56;
 }
 
-/* ===== ゲームロジック ===== */
+/* ===================================================
+   ゲームロジック
+=================================================== */
 function createBoard() {
   return Array.from({ length: ROWS }, () => Array(COLS).fill(0));
 }
@@ -379,16 +426,19 @@ function ghostY() {
   return gy;
 }
 
-/* ===== 描画 ===== */
-function drawBlock(context, x, y, color) {
+/* ===================================================
+   描画
+=================================================== */
+function drawBlock(context, x, y, color, bs = BLOCK) {
   context.fillStyle = color;
-  context.fillRect(x * BLOCK + 1, y * BLOCK + 1, BLOCK - 2, BLOCK - 2);
+  context.fillRect(x * bs + 1, y * bs + 1, bs - 2, bs - 2);
   context.fillStyle = 'rgba(255,255,255,0.25)';
-  context.fillRect(x * BLOCK + 1, y * BLOCK + 1, BLOCK - 2, Math.max(3, BLOCK * 0.15));
+  context.fillRect(x * bs + 1, y * bs + 1, bs - 2, Math.max(3, bs * 0.15));
   context.fillStyle = 'rgba(0,0,0,0.2)';
-  const sh = Math.max(3, BLOCK * 0.18);
-  context.fillRect(x * BLOCK + 1, y * BLOCK + BLOCK - sh, BLOCK - 2, sh);
+  const sh = Math.max(3, bs * 0.18);
+  context.fillRect(x * bs + 1, y * bs + bs - sh, bs - 2, sh);
 }
+
 function drawBoard() {
   ctx.fillStyle = '#f0f4fb';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -402,7 +452,6 @@ function drawBoard() {
   }
   board.forEach((row, r) => row.forEach((v, c) => { if (v) drawBlock(ctx, c, r, v); }));
 
-  // ゴーストピース
   const gy = ghostY();
   piece.shape.forEach((row, r) => row.forEach((v, c) => {
     if (v && gy + r !== piece.y + r) {
@@ -413,46 +462,61 @@ function drawBoard() {
       ctx.globalAlpha = 1;
     }
   }));
-  // アクティブピース
   piece.shape.forEach((row, r) => row.forEach((v, c) => {
     if (v) drawBlock(ctx, piece.x + c, piece.y + r, piece.color);
   }));
 }
+
 function drawNext() {
+  const w = nextCanvas.width, h = nextCanvas.height;
   nctx.fillStyle = '#f0f4fb';
-  nctx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+  nctx.fillRect(0, 0, w, h);
   const s = nextPiece.shape;
+  const cellSize = Math.floor(Math.min(w, h) / 5);
   const offX = Math.floor((4 - s[0].length) / 2);
   const offY = Math.floor((4 - s.length) / 2);
-  const bSize = 24;
+  const padX = Math.floor((w - 4 * cellSize) / 2);
+  const padY = Math.floor((h - 4 * cellSize) / 2);
   s.forEach((row, r) => row.forEach((v, c) => {
     if (v) {
       nctx.fillStyle = nextPiece.color;
-      nctx.fillRect((offX + c) * bSize + 12 + 1, (offY + r) * bSize + 12 + 1, bSize - 2, bSize - 2);
+      nctx.fillRect(padX + (offX + c) * cellSize + 1, padY + (offY + r) * cellSize + 1, cellSize - 2, cellSize - 2);
       nctx.fillStyle = 'rgba(255,255,255,0.25)';
-      nctx.fillRect((offX + c) * bSize + 12 + 1, (offY + r) * bSize + 12 + 1, bSize - 2, 4);
+      nctx.fillRect(padX + (offX + c) * cellSize + 1, padY + (offY + r) * cellSize + 1, cellSize - 2, Math.max(2, cellSize * 0.2));
     }
   }));
 }
+
 function updateUI() {
   document.getElementById('scoreVal').textContent = score.toLocaleString();
   document.getElementById('levelVal').textContent = level;
   document.getElementById('linesVal').textContent = lines;
 }
+
 function endGame() {
   gameOver = true;
+  const idx = saveToRanking(playerName, score, level, lines);
+  const rankNote = idx === -1
+    ? '<p class="rankNote">（ランキング外）</p>'
+    : `<p style="color:#3366cc;font-weight:bold">${idx + 1}位にランクイン！</p>`;
   overlay.innerHTML = `
     <h2 class="gameover">GAME OVER</h2>
-    <p>スコア: <strong>${score.toLocaleString()}</strong></p>
-    <p>レベル: ${level} / ライン: ${lines}</p>
-    <button onclick="startGame()">もう一度プレイ</button>
+    <p>スコア: <strong style="font-size:20px">${score.toLocaleString()}</strong></p>
+    <p>レベル: ${level} ／ ライン: ${lines}</p>
+    ${rankNote}
+    <div class="rankWrap">
+      <h3>🏆 ランキング</h3>
+      ${buildRankingHTML(idx)}
+    </div>
+    <button onclick="showStartScreen()">もう一度プレイ</button>
   `;
   overlay.style.display = 'flex';
 }
 
-/* ===== ゲーム開始 ===== */
+/* ===================================================
+   ゲーム開始
+=================================================== */
 function startGame() {
-  // DOM が描画されてからサイズを計算
   requestAnimationFrame(() => {
     resizeCanvas();
     board = createBoard();
@@ -468,7 +532,9 @@ function startGame() {
   });
 }
 
-/* ===== ゲームループ ===== */
+/* ===================================================
+   ゲームループ
+=================================================== */
 let dropAccum = 0;
 function loop(timestamp) {
   if (gameOver) return;
@@ -488,7 +554,9 @@ function loop(timestamp) {
   requestAnimationFrame(loop);
 }
 
-/* ===== キーボード（PC） ===== */
+/* ===================================================
+   キーボード（PC）
+=================================================== */
 document.addEventListener('keydown', e => {
   if (gameOver) return;
   switch (e.code) {
@@ -516,7 +584,9 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ===== タッチボタン（スマホ） ===== */
+/* ===================================================
+   タッチボタン（スマホ）
+=================================================== */
 function bindBtn(id, action) {
   const btn = document.getElementById(id);
   if (!btn) return;
@@ -550,7 +620,9 @@ if (pauseBtn) {
   pauseBtn.addEventListener('click', togglePause);
 }
 
-/* ===== スワイプ（キャンバス上） ===== */
+/* ===================================================
+   スワイプ（キャンバス上）
+=================================================== */
 let txStart = 0, tyStart = 0;
 canvas.addEventListener('touchstart', e => {
   e.preventDefault();
@@ -581,11 +653,11 @@ canvas.addEventListener('touchend', e => {
   }
 }, { passive: false });
 
-startBtn.addEventListener('click', startGame);
-
 window.addEventListener('resize', () => {
   if (!gameOver) resizeCanvas();
 });
+
+showStartScreen();
 </script>
 </body>
 </html>
